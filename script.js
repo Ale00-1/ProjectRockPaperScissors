@@ -1,66 +1,98 @@
 console.log('Hello Player')
-//La funcion de getRandomInt la saque de Google XD
-//Da un numero entero random dependiendo del numero minimo y maximo como argumentos
+// VARIABLES
+let humanScore = 0
+let computerScore = 0
+let ties = 0
+
+let urChoice1 = ''
+let compChoice1 = ''
+
+// FUNCTIONS
 function getRandomInt(min, max) {
   min = Math.ceil(min);
   max = Math.floor(max);
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-//checkea que la opcion sea valida!
-function checkChoice(x){
-        if (x == 'ROCK' || x == 'PAPER' || x == 'SCISSORS'){valido = true; return valido}   
-        else {valido = false; return valido}
-        }
-//traduce el numero random que tuvo el bot a un resultado
-function numberToChoice(x){
-    if (x == 1)     {let z = 'ROCK'    ;return z}
-    else if (x == 2){let z = 'PAPER'   ;return z}
-    else if (x == 3){let z = 'SCISSORS';return z}
-    }
-// compara los resultados, aunque podria tener mejor logica. me gusta lo propio
-// function winner(player, bot) {
-//   if (player === bot) return 'no one';
 
-//   const winsAgainst = {
-//     ROCK: 'SCISSORS',
-//     PAPER: 'ROCK',
-//     SCISSORS: 'PAPER'
-//   };
+function getComputerChoice(){
+  let computerChoice = getRandomInt(1,3)
+  if (computerChoice == 1)     {let toPlay = 'ROCK'    ;return toPlay}
+  else if (computerChoice == 2){let toPlay = 'PAPER'   ;return toPlay}
+  else if (computerChoice == 3){let toPlay = 'SCISSORS';return toPlay}
+  }
 
-//   return winsAgainst[player] === bot ? 'You' : 'The bot';
-// }
-
-function winner(x,y){
-    if (x == 'ROCK' && y == 'SCISSORS')    { return 'You'}
-    if (x == 'ROCK' && y == 'PAPER')       { return 'The bot'}    
-    if (x == 'ROCK' && y == 'ROCK')        { return 'no one'}       
-    if (x == 'PAPER' && y == 'PAPER')      { return 'no one'}
-    if (x == 'PAPER' && y == 'ROCK')       { return 'You'}
-    if (x == 'PAPER' && y == 'SCISSORS')   { return 'The bot'}
-    if (x == 'SCISSORS' && y == 'PAPER')   { return 'You'}
-    if (x == 'SCISSORS' && y == 'ROCK')    { return 'The bot'}
-    if (x == 'SCISSORS' && y == 'SCISSORS'){ return 'no one'}
+function playRound(humanChoice, computerChoice){
+  if (humanChoice == 'ROCK' && computerChoice == 'SCISSORS'){ 
+    humanScore += 1
+    console.log(humanScore)
+    score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    return ( 'you')}
+  if (humanChoice == 'SCISSORS' && computerChoice == 'PAPER'){
+    humanScore += 1
+    console.log(humanScore)
+    score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    return ( 'you')}
+  if (humanChoice == 'PAPER' && computerChoice == 'ROCK'){
+    humanScore += 1
+    console.log(humanScore)
+    score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    return ( 'you')}
+  if (humanChoice == 'ROCK' && computerChoice == 'PAPER'){
+    computerScore += 1
+    console.log(computerScore)
+    score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    return ( 'The bot')}   
+  if (humanChoice == 'PAPER' && computerChoice == 'SCISSORS'){
+    computerScore += 1
+    console.log(computerScore)
+    score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    return ( 'The bot')}      
+  if (humanChoice == 'SCISSORS' && computerChoice == 'ROCK'){
+    computerScore += 1
+    console.log(computerScore)
+    score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    return ( 'The bot')}   
+  else{
+    ties += 1
+    score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    return 'no one'
+  }
 }
 
-var valido = false
-var userChoice = ''
-// mi idea: y como lo hice funcionar
-// if (valido == false){
-//     if (userChoice == ''){
-//         userChoice = prompt('Please choose between Rock, Paper or Scissors');
-//         userChoice = userChoice.toUpperCase();
-//     }
-//     checkChoice(userChoice);
-// lo que quise hacer pero no me dio la cabeza:
-while (valido == false) {
-  userChoice = prompt('Choose Rock, Paper, or Scissors').toUpperCase();
-  valido = checkChoice(userChoice);}
-//uso de las variables descriptas arriba
-var botPick = getRandomInt(1,3)
-var botChoice = numberToChoice(botPick)
-console.log('He choiced ' + botChoice)
-var final = winner(userChoice,botChoice)
-console.log(final + ' won')
+// INTERACTIONS
+const uiSpace = document.getElementById('ui')
+console.log(uiSpace)
+let buttonsDiv = document.createElement('div')
+const rockBtn = document.createElement('button')
+rockBtn.textContent = 'ROCK 🪨'
+rockBtn.addEventListener('click',() => {
+  playRound('ROCK', getComputerChoice())
+})
+buttonsDiv.appendChild(rockBtn)
+const paperBtn = document.createElement('button')
+paperBtn.textContent = 'PAPER📄'
+paperBtn.addEventListener('click',() => {
+  playRound('PAPER', getComputerChoice())
+})
+buttonsDiv.appendChild(paperBtn)
+const scissorsBtn = document.createElement('button')
+scissorsBtn.textContent = 'SCISSORS✂️'
+scissorsBtn.addEventListener('click',() => {
+  playRound('SCISSORS', getComputerChoice())
+})
 
+buttonsDiv.appendChild(scissorsBtn)
+uiSpace.appendChild(buttonsDiv)
+const resultDiv = document.createElement('div')
+const choices = document.createElement('div')
+const urChoice = document.createElement('div')
+choices.appendChild(urChoice)
+const compChoice = document.createElement('div')
+choices.appendChild(compChoice)
+resultDiv.appendChild(choices)
+const score = document.createElement('p')
+score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+resultDiv.appendChild(score)
+uiSpace.appendChild(resultDiv)
 
-
+  
