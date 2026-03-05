@@ -22,41 +22,136 @@ function getComputerChoice(){
   }
 
 function playRound(humanChoice, computerChoice){
+  
+  
   if (humanChoice == 'ROCK' && computerChoice == 'SCISSORS'){ 
     humanScore += 1
     console.log(humanScore)
-    score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    urChoice.textContent = 'you played ROCK - '
+    compChoice.textContent = 'he played SCISSORS'
+    if (humanScore === 5 || computerScore === 5){
+      rockBtn.disabled = true
+      paperBtn.disabled = true
+      scissorsBtn.disabled = true
+    }
+    if (humanScore == 5){
+      score.textContent = `You Won ${humanScore} to ${computerScore} against the computer`
+    }
+    else if (computerScore == 5){
+      score.textContent = `You  ${humanScore} to ${computerScore} against the computer`
+    }
+    else{
+      score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    }
     return ( 'you')}
   if (humanChoice == 'SCISSORS' && computerChoice == 'PAPER'){
     humanScore += 1
     console.log(humanScore)
+    urChoice.textContent = 'you played SCISSORS - '
+    compChoice.textContent = 'he played PAPER'
+    if (humanScore === 5 || computerScore === 5){
+      rockBtn.disabled = true
+      paperBtn.disabled = true
+      scissorsBtn.disabled = true
+    }
+    if (humanScore == 5){
+      score.textContent = `You Won ${humanScore} to ${computerScore} against the computer`
+    }
+    else if (computerScore == 5){
+      score.textContent = `You  ${humanScore} to ${computerScore} against the computer`
+    }
+    else{
     score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    }
     return ( 'you')}
   if (humanChoice == 'PAPER' && computerChoice == 'ROCK'){
     humanScore += 1
     console.log(humanScore)
+    urChoice.textContent = 'you played PAPER - '
+    compChoice.textContent = 'he played ROCK'
+    if (humanScore === 5 || computerScore === 5){
+      rockBtn.disabled = true
+      paperBtn.disabled = true
+      scissorsBtn.disabled = true
+    }
+    if (humanScore == 5){
+      score.textContent = `You Won ${humanScore} to ${computerScore} against the computer`
+    }
+    else if (computerScore == 5){
+      score.textContent = `You  ${humanScore} to ${computerScore} against the computer`
+    }
+    else{
     score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    }
     return ( 'you')}
   if (humanChoice == 'ROCK' && computerChoice == 'PAPER'){
     computerScore += 1
     console.log(computerScore)
+    urChoice.textContent = 'you played ROCK - '
+    compChoice.textContent = 'he played PAPER'
+    if (humanScore === 5 || computerScore === 5){
+      rockBtn.disabled = true
+      paperBtn.disabled = true
+      scissorsBtn.disabled = true
+    }
+    if (humanScore == 5){
+      score.textContent = `You Won ${humanScore} to ${computerScore} against the computer`
+    }
+    else if (computerScore == 5){
+      score.textContent = `You  ${humanScore} to ${computerScore} against the computer`
+    }
+    else{
     score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    }
     return ( 'The bot')}   
   if (humanChoice == 'PAPER' && computerChoice == 'SCISSORS'){
     computerScore += 1
     console.log(computerScore)
+    urChoice.textContent = 'you played PAPER - '
+    compChoice.textContent = 'he played SCISSORS'
+    if (humanScore === 5 || computerScore === 5){
+      rockBtn.disabled = true
+      paperBtn.disabled = true
+      scissorsBtn.disabled = true
+    }
+    if (humanScore == 5){
+      score.textContent = `You Won ${humanScore} to ${computerScore} against the computer`
+    }
+    else if (computerScore == 5){
+      score.textContent = `You  ${humanScore} to ${computerScore} against the computer`
+    }
+    else{
     score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    }
     return ( 'The bot')}      
   if (humanChoice == 'SCISSORS' && computerChoice == 'ROCK'){
     computerScore += 1
     console.log(computerScore)
+    urChoice.textContent = 'you played SCISSORS - '
+    compChoice.textContent = 'he played ROCK'
+    if (humanScore === 5 || computerScore === 5){
+      rockBtn.disabled = true
+      paperBtn.disabled = true
+      scissorsBtn.disabled = true
+    }
+    if (humanScore == 5){
+      score.textContent = `You Won ${humanScore} to ${computerScore} against the computer`
+    }
+    else if (computerScore == 5){
+      score.textContent = `You  ${humanScore} to ${computerScore} against the computer`
+    }
+    else{
     score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
+    }
     return ( 'The bot')}   
   else{
     ties += 1
+    urChoice.textContent = 'You Tied!'
+    compChoice.textContent = ''
     score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${ties}`
     return 'no one'
   }
+  
 }
 
 // INTERACTIONS
@@ -95,4 +190,4 @@ score.textContent = `You ${humanScore} - ${computerScore} Computer // Ties ${tie
 resultDiv.appendChild(score)
 uiSpace.appendChild(resultDiv)
 
-  
+
